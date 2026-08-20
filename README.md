@@ -30,8 +30,8 @@ The project includes a clean, responsive **Flask web interface** as well as a co
 
 ### Chatbot Conversation
 
-![FAQ Chatbot Conversation](conversation-page.png)
-![FAQ Chatbot Conversation](conversation-page2.png)
+![FAQ Chatbot Conversation](chatbot-conversation.png)
+![FAQ Chatbot Conversation](chatbot-conversation2.png)
 
 ## How It Works
 
