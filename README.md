@@ -22,6 +22,16 @@ The project includes a clean, responsive **Flask web interface** as well as a co
 * Included chatbot tests
 
 ---
+## 📸 Screenshots
+
+### Chatbot Interface
+
+![FAQ Chatbot Interface](Home Page.png)
+
+### Chatbot Conversation
+
+![FAQ Chatbot Conversation](Conversation Page.png)
+![FAQ Chatbot Conversation](Conversation Page (2).png)
 
 ## How It Works
 
