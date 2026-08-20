@@ -1,131 +1,266 @@
-# 🤖 FAQ Chatbot
+# FAQ Chatbot
 
-A smart FAQ chatbot that matches user questions to the most relevant answer using **NLP** (NLTK preprocessing + TF-IDF cosine similarity), with a clean **Flask web UI**.
+A smart, NLP-powered FAQ chatbot that understands user questions and returns the most relevant answers using **NLTK, TF-IDF, and Cosine Similarity**.
+
+The project includes a clean, responsive **Flask web interface** as well as a command-line mode, making it a practical example of applying Natural Language Processing to a real-world question-answering problem.
+
+---
+
+## Features
+
+* NLP-based question processing
+* Text normalization and tokenization
+* Stop-word removal and lemmatization
+* TF-IDF vectorization
+* Cosine similarity-based answer matching
+* Confidence threshold for weak matches
+* Interactive Flask web interface
+* Responsive and mobile-friendly UI
+* Real-time chatbot responses
+* Easily expandable FAQ database
+* Command-line interface
+* Included chatbot tests
+
+---
+
+## How It Works
+
+The chatbot follows a simple NLP pipeline:
+
+```text
+User Question
+      ↓
+Text Preprocessing
+      ↓
+Tokenization & Lemmatization
+      ↓
+TF-IDF Vectorization
+      ↓
+Cosine Similarity
+      ↓
+Best FAQ Match
+      ↓
+Confidence Check
+      ↓
+Generated Answer
+```
+
+### 1. FAQ Dataset
+
+FAQ questions and answers are stored in:
+
+```text
+faqs.json
+```
+
+New questions can be added without modifying the core chatbot logic.
+
+### 2. NLP Preprocessing
+
+User questions and stored FAQs are processed using:
+
+* Lowercase normalization
+* Special-character removal
+* Tokenization
+* Stop-word removal
+* Lemmatization using NLTK
+
+### 3. TF-IDF
+
+The processed FAQ questions are converted into numerical vectors using **TF-IDF (Term Frequency–Inverse Document Frequency)**.
+
+### 4. Cosine Similarity
+
+The chatbot compares the user's question with all available FAQ questions and calculates similarity scores.
+
+The FAQ with the highest similarity score is selected as the potential answer.
+
+### 5. Confidence Threshold
+
+A minimum confidence threshold is used to prevent the chatbot from returning unreliable matches.
+
+---
+
+## User Interface
+
+The web application provides:
+
+* Clean dark-themed interface
+* Interactive chat experience
+* FAQ topic shortcuts
+* Typing animation
+* Confidence indicators
+* Responsive design for different screen sizes
+
+---
+
+## Tech Stack
+
+| Technology          | Purpose                          |
+| ------------------- | -------------------------------- |
+| Python              | Core programming language        |
+| Flask               | Web application framework        |
+| NLTK                | Natural Language Processing      |
+| Scikit-learn        | TF-IDF & similarity calculations |
+| NumPy               | Numerical operations             |
+| HTML/CSS/JavaScript | Frontend interface               |
 
 ---
 
 ## 📁 Project Structure
 
-```
-Task2/
-├── app.py              # Flask web server
-├── chatbot.py          # NLP engine (preprocessing + matching)
-├── faqs.json           # FAQ data (questions & answers)
-├── setup.py            # One-time setup script
-├── run.bat             # Windows launcher (double-click to start)
-├── requirements.txt    # Python dependencies
+```text
+Chatbot-for-FAQs/
+│
+├── app.py
+├── chatbot.py
+├── faqs.json
+├── requirements.txt
+├── setup.py
+├── run.bat
+├── test_chatbot.py
+│
 └── templates/
-    └── index.html      # Chat UI (dark theme, responsive)
+    └── index.html
 ```
 
 ---
 
-## ⚙️ How It Works
+## Getting Started
 
-### 1. FAQ Data (`faqs.json`)
-Stores question–answer pairs. Easily extendable — just add more objects to the array.
+### Prerequisites
 
-### 2. NLP Preprocessing (`chatbot.py`)
-Every question (both stored FAQs and user input) goes through:
-- **Lowercase** normalization
-- **Special character** removal
-- **Tokenization** via NLTK `word_tokenize`
-- **Stop-word removal** (question words like *how*, *what*, *why* are kept)
-- **Lemmatization** via `WordNetLemmatizer`
+Make sure you have:
 
-### 3. Matching (TF-IDF + Cosine Similarity)
-- All FAQ questions are vectorized using **TF-IDF** with 1–2 word n-grams
-- The user's question is transformed using the same vectorizer
-- **Cosine similarity** scores the user question against every FAQ
-- The highest-scoring FAQ answer is returned
-- A **confidence threshold** (0.15) filters out poor matches
+* Python 3.x
+* Git
 
-### 4. Web UI (`templates/index.html`)
-- Dark-themed chat interface
-- Sidebar with clickable FAQ topic shortcuts
-- Typing animation while the bot "thinks"
-- Confidence badge on every bot reply (green = high, amber = low)
-- Fully responsive (mobile-friendly)
+installed on your system.
 
----
+### 1. Clone the Repository
 
-## 🚀 Quick Start
-
-### Option A — Double-click launcher (Windows)
+```bash
+git clone https://github.com/tacklehamza/Chatbot-for-FAQs.git
 ```
-Double-click run.bat
+
+```bash
+cd Chatbot-for-FAQs
 ```
-It automatically installs dependencies on first run and starts the server.
 
-### Option B — Manual setup
+### 2. Install Dependencies
 
-**Step 1 — Install dependencies & download NLTK data:**
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Download Required NLTK Data
+
+Run:
+
 ```bash
 python setup.py
 ```
 
-**Step 2 — Start the web server:**
+### 4. Start the Application
+
 ```bash
 python app.py
 ```
 
-**Step 3 — Open the chatbot:**
-```
+### 5. Open in Browser
+
+Visit:
+
+```text
 http://127.0.0.1:5000
 ```
 
-### Option C — CLI mode (no browser needed)
+---
+
+## Command-Line Mode
+
+The chatbot can also be used directly from the terminal:
+
 ```bash
 python chatbot.py
 ```
 
 ---
 
-## 💬 Usage
+## Adding New FAQs
 
-| Mode | Command | Access |
-|------|---------|--------|
-| Web UI | `python app.py` | `http://127.0.0.1:5000` |
-| Terminal | `python chatbot.py` | Interactive CLI |
+Open:
 
-**Web UI features:**
-- Type a question and press **Enter** or click the ▶ button
-- Click any topic in the left sidebar to auto-fill the question
-- The confidence badge shows how closely your question matched
+```text
+faqs.json
+```
 
----
-
-## ➕ Adding More FAQs
-
-Open `faqs.json` and add entries in the same format:
+and add a new question-answer pair:
 
 ```json
 {
-  "question": "Your new question here?",
-  "answer": "The answer to that question."
+    "question": "Your new question?",
+    "answer": "Your answer."
 }
 ```
 
-No code changes needed — the chatbot reloads FAQs on startup.
+No changes to the core chatbot logic are required.
 
 ---
 
-## 📦 Dependencies
+## Testing
 
-| Package | Purpose |
-|---------|---------|
-| `flask` | Web server & REST API |
-| `nltk` | Tokenization, stop-words, lemmatization |
-| `scikit-learn` | TF-IDF vectorizer & cosine similarity |
-| `numpy` | Score array operations |
+Run the available chatbot tests with:
+
+```bash
+python test_chatbot.py
+```
 
 ---
 
-## 🧪 Example Interactions
+## Learning Objectives
 
-| User Input | Matched FAQ | Confidence |
-|------------|-------------|------------|
-| "can i get my money back?" | What is your return policy? | ~65% |
-| "where is my package?" | How do I track my order? | ~72% |
-| "do you take paypal?" | What payment methods do you accept? | ~80% |
-| "i got a broken product" | What should I do if I receive a damaged item? | ~68% |
+This project demonstrates practical implementation of:
+
+* Natural Language Processing
+* Text preprocessing
+* Feature extraction
+* TF-IDF
+* Cosine similarity
+* Information retrieval
+* Flask web development
+* Basic AI chatbot architecture
+* Connecting NLP logic with a web interface
+
+---
+
+## Future Improvements
+
+Possible improvements include:
+
+* Transformer-based NLP models
+* Sentence embeddings
+* Semantic search
+* Database-backed FAQ management
+* Multi-language support
+* User authentication
+* Chat analytics
+* Cloud deployment
+* Voice-based interaction
+
+---
+
+## Author
+
+**Muhammad Hamza Zahid**
+
+Computer Science Student | Aspiring AI Engineer
+
+GitHub:
+https://github.com/tacklehamza
+
+---
+
+## License
+
+This project is available for educational and learning purposes.
